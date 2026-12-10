@@ -1,3 +1,4 @@
+
 /* =====================================================================
    i18n.js  -  Bascule de langue FR / EN
    - Anglais par défaut (première visite).
@@ -19,20 +20,22 @@
             'loader.greeting': 'Hi, it\'s Timm.',
             'loader.wait':     'Please wait for the animation.',
             'loader.next':     'Next',
-            'btn.resume':      'Resume',
-            'btn.contact':     'Contact',
+            'btn.resume':      'My Resume',
+            'btn.contact':     'My contact',
             'loader.messages': [
-            'Engineering student in mechatronics and robotics',
-            'Drones and autonomous systems',
-            'Robot locomotion',
-            'Sensor fusion and state estimation',
-            'Simulation with Isaac Sim, Isaac Lab and MuJoCo',
-            'Artificial intelligence applied to robotics',
-            'Neural networks and machine learning',
-            'Management of AI agents',
-            'A keen interest in nuclear energy',
-            'Rigour, perseverance and adaptability',
-            'Beyond engineering: robotics club and sport'
+            'I am an engineering student.',
+            'I study mechatronics  and robotics',
+            'I am passionate about nuclear power,',
+            'Drones !',
+            'And robot locomotion !!!',
+            'I love Isaac Softwares',
+            'I work on AI',
+            'the management of AI agents',
+            'That\'s futur',
+            'And also Neural Networks and  Machine Learning',
+            'I am a hard worker',
+            'Otherwise, <br> I have hobbies',
+            'A robotics club <br> and sports'
             ],
 
 
@@ -46,6 +49,23 @@
 
             /* ---------- Titres ---------- */
             'title.about':      'ABOUT ME',
+            'nav.event': 'Event',
+            'title.event': 'EVENT',
+            'event.kicker': 'Adopt AI 2026 · Grand Palais, Paris',
+            'event.title': 'Winner – Hackathon Humanoid Defense Robot',
+            'event.team': 'Robot Club Toulon (RCT) team',
+            'event.intro': 'We presented innovations in locomotion, mapping and navigation for a humanoid and a quadruped carrying a drone. Our goal: sovereign intelligence for robots.',
+            'event.b1': 'Training the humanoid\'s locomotion (crawling, quadruped gait) in Isaac Lab and MuJoCo, designed for sim-to-real transfer.',
+            'event.b2': 'Tests on the humanoid, the quadruped and the drone.',
+            'event.b3': 'Photos, videos and a pitch delivered to military personnel, executives and defense companies.',
+            'event.met.title': 'Met to understand real operational needs',
+            'event.m1': 'Defense Innovation Agency (AID)',
+            'event.m2': 'Cercle de l\'Arbalète',
+            'event.m3': 'GIGN',
+            'event.m4': 'Innov8 Group',
+            'event.m5': 'Future Combat Command',
+            'event.m6': 'Battle Lab Terre',
+            'event.m7': 'Naval Group',
             'title.projects':   'PROJECTS',
             'title.internship': 'INTERNSHIPS',
             'title.education':  'EDUCATION',
@@ -53,16 +73,16 @@
             'title.contact':    'CONTACT ME',
 
             /* ---------- About ---------- */
-            'about.p1': '<strong>Timm Claverie</strong>, a fifth-year engineering student at <strong>SeaTech</strong>, a member of the INP (Institut National Polytechnique) network and pursuing a dual degree (<strong>RISE</strong> Master\'s at the University of Toulon), specialising in <strong>mechatronics</strong>, <strong>robotics</strong> and <strong>autonomous embedded systems</strong>.',
-            'about.p2': 'Involvement in projects combining <strong>robot locomotion, sensor integration, subsea technology, artificial intelligence, embedded systems, debugging and simulation.</strong>',
-            'about.p3': '<strong>Hard-working, committed and adaptable</strong>, with the aim of deepening my knowledge, contributing to innovative projects and making a <strong>long-term commitment</strong>.',
+            'about.p1': 'I\'m <span class="text-red">Timm Claverie</span>, a fifth-year engineering student at SeaTech, part of the French INP (Institut National Polytechnique) network. I am studying for a dual degree in embedded systems. I specialise in <span class="text-red">Mechatronic, Robotics</span> and autonomous <span class="text-red">embedded systems</span>.',
+            'about.p2': 'I work on projects that combine <span class="text-red">robot locomotion, sensor integration, subsea, artificial intelligence, embedded systems, debugging and simulation</span>.',
+            'about.p3': '<span class="text-red">Hard-working, dedicated and adaptable</span>, I seek to deepen my knowledge, contribute to innovative projects and make a <span class="text-red">long-term commitment</span>.',
 
             /* ---------- Projects : labels + titres + descriptions ---------- */
-            'projects.seeAll': 'See all projects',
+            'projects.seeAll': 'See all my projects',
             'projects.mainTitle': 'Main',
             'projects.moreTitle': 'More',
             'projects.sideTitle': 'Side',
-            'projects.hint': 'Click a project to open it in the map below.',
+            'projects.hint': 'Click a project to open it the mab below.',
 
             'prj.1.label': 'DESIGN',
             'prj.1.title': '3D Tracking System',
@@ -77,8 +97,8 @@
             'prj.4.title': 'RoboCup : NN B-Spline Trajectory Planner',
             'prj.4.desc':  'Optimisation of robot trajectories using a neural network for calculating Bézier curves in Python.',
             'prj.5.label': 'CS GROUP',
-            'prj.5.title': 'Optimisation of Maritime Surveillance for CS Group',
-            'prj.5.desc':  'Group project combining AI image processing and data management. <br> Role: design of a PostgreSQL data table and a Human-Machine Interface (HMI).',
+            'prj.5.title': 'Optimisation of Maritime Surveillance',
+            'prj.5.desc':  'Group project combining AI image processing and data management. <br> My role: designing a data table in PostgreSQL and a Human-Machine Interface (HMI).',
             'prj.6.label': 'ROS',
             'prj.6.title': 'ROS Programming : Autonomous Turtlebot',
             'prj.6.desc':  'Autonomous navigation and obstacle avoidance under ROS 1 : <br> event handling, Python code, LiDAR sensor integration.',
@@ -94,15 +114,13 @@
             'prj.10.label': 'PERSONAL',
             'prj.10.title': 'Spline Trajectory System',
             'prj.10.desc':  '2D and 3D B-Spline trajectory system initially for the robotics club; the project evolved into a speed and pose control system for drones.',
-            'prj.10.panel.title': 'Embedded NN B-Spline Trajectory Planner',
-            'prj.10.panel.desc':  '2D and 3D trajectory-tracking system at 50Hz. Robot trajectory optimisation via a neural network.',
 
             /* ---------- Internships ---------- */
             'intern.1.title': 'Defense Sector R&D',
-            'intern.1.desc':  'During this internship at the <strong>naval air base</strong> in Hyères, the centre entrusted me with the task of developing an <strong>innovative module</strong> for the <strong>French Navy</strong>. The objective was to design a <strong>testing infrastructure</strong>.<br><br>This design allowed me to develop my knowledge of <strong>3D modelling</strong> and learn to combine the expertise of machinists and engineers in multidisciplinary fields. This experience was decisive, consolidating my focus on <strong>defence systems engineering</strong>.',
+            'intern.1.desc':  'During this internship at the <strong>naval air base</strong> in Hyères, the centre entrusted me with the task of developing an <strong>innovative module</strong> for the <strong>French Navy</strong>. My objective was to design a <strong>testing infrastructure</strong>.<br><br>This design allowed me to develop my knowledge of <strong>3D modelling</strong> and combine the expertise of machinists and engineers in multidisciplinary fields. This experience was decisive, consolidating my focus on <strong>defence systems engineering</strong> and <strong>military aeronautics</strong>.',
 
             'intern.2.title': 'Robotic and Drone Sectors R&D',
-            'intern.2.desc':  'My role was to implement a <strong>visual-inertial odometry</strong> system on a drone and to carry out <strong>benchmarking of fusion algorithms</strong>. A platform, comprising a Jetson mini-computer and sensors, retrieves topics via a ROS2 architecture for <strong>EKF, UKF and VIO</strong> pose estimation algorithms.<br><br>This project enabled me to gain <strong>practical experience</strong> in tuning sensor fusion algorithms. This learning process is entirely empirical. I was also able to design an <strong>embedded system for drones</strong>. The project is available on GitHub:<br><a href="https://github.com/timm-clv/SensorFusion/tree/main" target="_blank" rel="noopener noreferrer" style="color: #E13C4C; text-decoration: underline; font-weight: bold;">https://github.com/timm-clv/SensorFusion/tree/main</a>',
+            'intern.2.desc':  'My role was to implement a <strong>Visual-Inertial Odometry</strong> system on a drone and to perform <strong>algorithm benchmarking for fusion</strong>. A platform, comprising a Jetson mini-computer and sensors, retrieves topics via a ROS2 architecture for <strong>EKF, UKF, and VIO</strong> pose estimation algorithms.<br><br>This project allowed me to gain <strong>hands-on experience</strong> with tuning sensor fusion algorithms. Configure these algorithms is learned through empirical testing and not with courses. I was also able to familiarize myself with <strong>embedded systems for drones</strong>. You can find the project on GitHub:<br><a href="https://github.com/timm-clv/SensorFusion/tree/main" target="_blank" rel="noopener noreferrer" style="color: #E13C4C; text-decoration: underline; font-weight: bold;">https://github.com/timm-clv/SensorFusion/tree/main</a>',
 
             /* ---------- Education ---------- */
             'edu.1.title': 'SeaTech Engineering School &middot; RISE Master &middot; IHEDN <em class="edu-date">2024-2027</em>',
@@ -127,7 +145,7 @@
 
             /* ---------- Skills page ---------- */
             'sk.title':        'Skills & Tools',
-            'sk.subtitle':     'Certifications, competencies, tools and fields of application behind the projects in robotics, embedded systems and AI.',
+            'sk.subtitle':     'Certifications, competencies, tools and fields of application behind my projects in robotics, embedded systems and AI.',
             'sk.back':         '\u2190 Portfolio',
             'sk.nav.certs':    'Certifications',
             'sk.nav.skills':   'Skills',
@@ -175,8 +193,8 @@
             'sk.skills.sim.text':  'Gazebo, MATLAB, Isaac Sim / Lab, MuJoCo.',
             'sk.skills.sim.meta':    'Personal Project, School Education',
             'sk.skills.team.title':  'Team Synergy',
+            'sk.skills.team.text':   'Communication // Good humour // Dedication // Adaptability',
             'sk.skills.team.text': 'Communication, dedication, adaptability.',
-            'sk.skills.team.meta':   'Group school projects',
             'sk.skills.pm.title':    'Project Management',
             'sk.skills.pm.text':   'Autonomy, time management, planning.',
             'sk.skills.pm.meta':     'Internship Experiences',
@@ -197,7 +215,7 @@
             'sk.tools.tensorflow.text':'Machine-learning framework for building and training neural networks.',
             'sk.tools.mplab.text': 'Microchip IDE for PIC / dsPIC programming.',
 
-            'sk.domains.lead': 'The fields where projects, internships and studies meet.',
+            'sk.domains.lead': 'The fields where my projects, internships and studies meet.',
             'sk.domains.1.title': 'Defense & Security',
             'sk.domains.1.text':  'Minor in Defence. Conferences on geostrategy, cybersecurity and naval architecture.',
             'sk.domains.1.tools':  'LaTeX · Excel',
@@ -230,20 +248,18 @@
             'sk.domains.10.tools': 'Python · ROS 2 · C++',
 
             /* ---------- All-projects page ---------- */
-            'ap.title':  'ALL PROJECTS',
+            'ap.title':  'ALL MY PROJECTS',
             'ap.filter.all':      'All',
             'ap.filter.robotics': 'Robotics',
             'ap.filter.ai':       'AI & Data',
             'ap.filter.embedded': 'Embedded',
-            'ap.filter.control':  'Control',
-            'ap.github': 'GITHUB',
             'ap.report': 'REPORT',
             'ap.notebook': 'Notebook',
             'ap.back': 'Back to portfolio',
             'ap.copyright': '\u00a9 2026 Timm CLAVERIE-',
 
             'ap.p1.title': 'Maritime Surveillance CS GROUP',
-            'ap.p1.desc':  'Development of an AI-processed image bank aimed at optimising surveillance. Role: creation of the database and the human-machine interface.',
+            'ap.p1.desc':  'Development of an AI-processed image bank aimed at optimising surveillance. My role: creating the database and the human-machine interface.',
             'ap.p2.title': 'Embedded Drone Platform',
             'ap.p2.desc':  'Odometry obtained via Visual-Inertial Data Collection Platform. Sensor Fusion Benchmarking. Sensors synchronization. GPS-denied System. ROS2 Architecture',
             'ap.p3.title': 'Autonomous Mobile Robot',
@@ -257,37 +273,37 @@
             'ap.p7.title': 'Image processing',
             'ap.p7.desc':  'Machine vision, remote sensing, and marine mapping using Python OpenCV',
             'ap.p8.title': 'Spline Trajectory for Competition Robots',
-            'ap.p8.desc':  'Attempt to improve the movement of RCT robots through an embedded B-Spline calculation. 2D and 3D trajectory-tracking system running at 50Hz. The project led to a speed and pose control system for a flying drone.',
+            'ap.p8.desc':  'Improvement of RCT robot movement via embedded B-Spline calculation. Embedded Python model recalculated 50 times per second.',
             'ap.p9.title': 'Fraud Detection',
             'ap.p9.desc':  'Analysis of the dataset containing credit card transactions. Machine learning, evaluation methods and model explainability.',
             'ap.p10.title': '3D Tracking',
             'ap.p10.desc':  'Work on YOLO object recognition, a stereo vision system, calibration using ArUcos, and real-time 3D trajectory tracking and positioning.',
             'ap.p11.title': 'Rigid Pendulum Control',
             'ap.p11.desc':  'Modelling and control of a rigid pendulum system: MIL, SIL and HIL.',
-            'ap.p12.title': 'ABS / EBD Braking Systems',
-            'ap.p12.desc':  'Anti-lock braking system (ABS) and electronic brake-force distribution (EBD): wheel-slip regulation and distribution of the braking force.',
-            'ap.p13.title': 'Motor Servo-Control',
-            'ap.p13.desc':  'Electric motor control: control of a three-phase motor with smooth poles and a direct current motor.',
+            'ap.p12.title': 'Spline Trajectory System',
+            'ap.p12.desc':  '2D and 3D B-Spline trajectory system initially for the robotics club; the project evolved into a speed and pose control system for drones.',
         },
 
         fr: {
-            'loader.greeting': 'Bonjour, c\'est <span class="highlight-name">Timm.</span>',
+            'loader.greeting': 'Salut, c\'est <span class="highlight-name">Timm.</span>',
             'loader.wait':     'Merci de patienter pendant l\'animation.',
             'loader.next':     'Suivant',
-            'btn.resume':      'CV',
-            'btn.contact':     'Contact',
+            'btn.resume':      'Mon CV',
+            'btn.contact':     'Mon contact',
             'loader.messages': [
-            'Étudiant en ingénierie : mécatronique et robotique',
-            'Drones et systèmes autonomes',
-            'Locomotion de robots',
-            'Fusion de capteurs et estimation d\'état',
-            'Simulation avec Isaac Sim, Isaac Lab et MuJoCo',
-            'Intelligence artificielle appliquée à la robotique',
-            'Réseaux de neurones et apprentissage automatique',
-            'Gestion d\'agents IA',
-            'Un vif intérêt pour l\'énergie nucléaire',
-            'Rigueur, persévérance et adaptabilité',
-            'Au-delà de l\'ingénierie : club de robotique et sport'
+            'Je suis étudiant en ingénierie.',
+            'J\'étudie la mécatronique <br> et la robotique',
+            'Je suis passionné par <br> l\'énergie nucléaire',
+            'Par les drones !',
+            'Et par la locomotion de robots !!!',
+            'J\'adore les logiciels Isaac',
+            'Je travaille sur l\'IA',
+            'la gestion d\'agents IA',
+            'C\'est le futur',
+            'Et aussi sur les réseaux neuronaux et <br> l\'apprentissage automatique',
+            'Je suis très travailleur',
+            'Sinon, <br> j\'ai des loisirs',
+            'Un club de robotique <br> et le sport'
             ],
 
             'nav.about':       'À propos',
@@ -298,18 +314,35 @@
             'nav.contact':     'Contact',
 
             'title.about':      'À PROPOS',
+            'nav.event': 'Événement',
+            'title.event': 'ÉVÉNEMENT',
+            'event.kicker': 'Adopt AI 2026 · Grand Palais, Paris',
+            'event.title': 'Vainqueur – Hackathon Humanoid Defense Robot',
+            'event.team': 'Équipe Robot Club Toulon (RCT)',
+            'event.intro': 'Nous avons présenté nos innovations en locomotion, cartographie et navigation pour un humanoïde et un quadrupède équipé d\'un drone. Notre objectif : une intelligence souveraine pour les robots.',
+            'event.b1': 'Entraînement de la locomotion de l\'humanoïde (ramper, marche à quatre pattes) sous Isaac Lab et MuJoCo, pensé pour le transfert sim-to-real.',
+            'event.b2': 'Essais sur l\'humanoïde, le quadrupède et le drone.',
+            'event.b3': 'Photos, vidéos et pitch présentés aux militaires, dirigeants et industriels de la défense.',
+            'event.met.title': 'Rencontrés pour comprendre les besoins réels',
+            'event.m1': 'Agence de l\'innovation de défense (AID)',
+            'event.m2': 'Cercle de l\'Arbalète',
+            'event.m3': 'GIGN',
+            'event.m4': 'Innov8 Group',
+            'event.m5': 'Commandement du Combat Futur',
+            'event.m6': 'Battle Lab Terre',
+            'event.m7': 'Naval Group',
             'title.projects':   'PROJETS',
             'title.internship': 'STAGES',
             'title.education':  'FORMATION',
             'title.references': 'RÉFÉRENCES',
             'title.contact':    'CONTACT',
 
-            'about.p1': '<strong>Timm Claverie</strong>, étudiant en cinquième année d\'ingénierie à <strong>SeaTech</strong>, membre du réseau INP (Institut National Polytechnique) et en double diplôme (Master <strong>RISE</strong> à l\'université de Toulon), avec une spécialisation en <strong>mécatronique, robotique et systèmes embarqués.</strong>',
-            'about.p2': 'Participation à des projets combinant <strong>déplacement de robots, intégration de capteurs, subsea, intelligence artificielle, systèmes embarqués, débogage et simulation.</strong>',
-            'about.p3': 'Profil <strong>travailleur, investi et adaptable</strong>, avec pour objectifs d\'approfondir mes connaissances, de contribuer à des projets innovants et de m\'engager sur le <strong>long terme.</strong>',
+            'about.p1': 'Je suis <span class="text-red">Timm Claverie</span>, étudiant en cinquième année d\'ingénierie à SeaTech, membre du réseau INP (Institut National Polytechnique). Je poursuis un double diplôme en systèmes embarqués. Je me spécialise en <span class="text-red">mécatronique, robotique</span> et <span class="text-red">systèmes embarqués</span> autonomes.',
+            'about.p2': 'Je travaille sur des projets qui combinent <span class="text-red">locomotion de robots, intégration de capteurs, électronique, subsea, intelligence artificielle et système embarquée</span>.',
+            'about.p3': '<span class="text-red">Travailleur, investi et adaptable</span>, je cherche à approfondir mes connaissances, à contribuer à des projets innovants et à m\'engager sur le <span class="text-red">long terme</span>.',
 
             'projects.hint':   'Glissez ou utilisez les flèches pour parcourir les projets, puis cliquez sur un panneau pour l\'ouvrir.',
-            'projects.seeAll': 'Voir tous les projets',
+            'projects.seeAll': 'Voir tous mes projets',
             'projects.mainTitle': 'Principaux',
             'projects.moreTitle': 'Plus',
             'projects.sideTitle': 'Annexes',
@@ -328,8 +361,8 @@
             'prj.4.title': 'RoboCup : Planificateur de Trajectoire B-Spline par NN',
             'prj.4.desc':  'Optimisation des trajectoires du robot via un réseau de neurones pour le calcul de courbes de Bézier en Python.',
             'prj.5.label': 'CS GROUP',
-            'prj.5.title': 'Optimisation de la Surveillance Maritime pour CS Group',
-            'prj.5.desc':  'Projet de groupe combinant traitement d\'images par IA et gestion de données. <br> Rôle : conception d\'une table de données en PostgreSQL et d\'une Interface Homme-Machine (IHM).',
+            'prj.5.title': 'Optimisation de la Surveillance Maritime',
+            'prj.5.desc':  'Projet de groupe combinant traitement d\'images par IA et gestion de données. <br> Mon rôle : conception d\'une table de données en PostgreSQL et d\'une Interface Homme-Machine (IHM).',
             'prj.6.label': 'ROS',
             'prj.6.title': 'Programmation ROS : Turtlebot Autonome',
             'prj.6.desc':  'Navigation autonome et évitement d\'obstacles sous ROS 1 : <br> gestion d\'événements, code Python, intégration du capteur LiDAR.',
@@ -345,20 +378,18 @@
             'prj.10.label': 'PERSONNEL',
             'prj.10.title': 'Système de Trajectographie Spline',
             'prj.10.desc':  'Système de trajectographie par B-Spline 2D et 3D initialement pour le club de robot, le projet a abouti à un système de contrôle vitesse et pose pour drone.',
-            'prj.10.panel.title': 'Planificateur embarqué de trajectoire B-Spline en NN',
-            'prj.10.panel.desc':  'Système de trajectographie à 50Hz 2D et 3D. Optimisation de trajectoires de robot via réseau de neurones.',
 
             'intern.1.title': 'R&D Secteur Défense',
-            'intern.1.desc':  'Lors de ce stage à la <strong>base aéronavale</strong> de Hyères, le centre m\'a confié le développement d\'un <strong>module innovant</strong> pour la <strong>Marine Nationale</strong>. L\'objectif était de concevoir une <strong>infrastructure de test</strong>.<br><br>Cette conception m\'a permis de développer mes connaissances en <strong>modélisation 3D</strong> et d\'apprendre à combiner l\'expertise de machinistes et d\'ingénieurs dans des domaines pluridisciplinaires. Cette expérience a été décisive, consolidant mon intérêt pour l\'<strong>ingénierie des systèmes de défense</strong>.',
+            'intern.1.desc':  'Lors de ce stage à la <strong>base aéronavale</strong> de Hyères, le centre m\'a confié le développement d\'un <strong>module innovant</strong> pour la <strong>Marine Nationale</strong>. Mon objectif était de concevoir une <strong>infrastructure de test</strong>.<br><br>Cette conception m\'a permis de développer mes connaissances en <strong>modélisation 3D</strong> et de combiner l\'expertise de machinistes et d\'ingénieurs dans des domaines pluridisciplinaires. Cette expérience a été décisive, consolidant mon intérêt pour l\'<strong>ingénierie des systèmes de défense</strong> et l\'<strong>aéronautique militaire</strong>.',
 
             'intern.2.title': 'R&D Secteurs Robotique et Drones',
-            'intern.2.desc':  'Mon rôle a été d\'implémenter un système d\'<strong>odométrie visuo-inertielle</strong> sur un drone et d\'effectuer un <strong>benchmarking d\'algorithmes de fusion</strong>. Une plateforme, comprenant un mini-ordinateur Jetson et des capteurs, récupère les topics via une architecture ROS2 pour des algorithmes d\'estimation de pose <strong>EKF, UKF et VIO</strong>.<br><br>Ce projet m\'a permis d\'acquérir une <strong>expérience pratique</strong> du réglage d\'algorithmes de fusion de capteurs. Cet apprentissage se fait uniquement de manière empirique. J\'ai aussi pu concevoir un <strong>système embarqué pour drones</strong>. Le projet est disponible sur GitHub :<br><a href="https://github.com/timm-clv/SensorFusion/tree/main" target="_blank" rel="noopener noreferrer" style="color: #E13C4C; text-decoration: underline; font-weight: bold;">https://github.com/timm-clv/SensorFusion/tree/main</a>',
+            'intern.2.desc':  'Mon rôle était d\'implémenter un système d\'<strong>odométrie visuo-inertielle</strong> sur un drone et d\'effectuer un <strong>benchmarking d\'algorithmes de fusion</strong>. Une plateforme, comprenant un mini-ordinateur Jetson et des capteurs, récupère les topics via une architecture ROS2 pour des algorithmes d\'estimation de pose <strong>EKF, UKF et VIO</strong>.<br><br>Ce projet m\'a permis d\'acquérir une <strong>expérience pratique</strong> du réglage d\'algorithmes de fusion de capteurs. Leur configuration s\'apprend par tests empiriques plutôt que par des cours. J\'ai aussi pu me familiariser avec les <strong>systèmes embarqués pour drones</strong>. Le projet est disponible sur GitHub :<br><a href="https://github.com/timm-clv/SensorFusion/tree/main" target="_blank" rel="noopener noreferrer" style="color: #E13C4C; text-decoration: underline; font-weight: bold;">https://github.com/timm-clv/SensorFusion/tree/main</a>',
 
             'edu.1.title': 'École d\'Ingénieurs SeaTech &middot; Master RISE &middot; IHEDN <em class="edu-date">2024-2027</em>',
-            'edu.1.li1':   'Systémique, électronique, robotique terrestre et marine, systèmes embarqués et IA, fusion de capteurs, contrôle-commande, gestion de projet.',
+            'edu.1.li1':   'Systémique, électronique, robotique terrestre et marine, systèmes embarqués et IA, fusion de capteurs, commande-contrôle, gestion de projet.',
             'edu.1.li2':   'Mineure Sécurité Défense : préparation au diplôme de l\'IHEDN,conférences militaires sur l\'innovation technologique et la géostratégie.',
             'edu.1.li3':   'Cours complémentaire en atelier IA : machine learning.',
-            'edu.2.title': 'Licence Renforcée en Mathématiques (2 ans) <em class="edu-date">2022-2024</em>',
+            'edu.2.title': 'Licence Intensive en Mathématiques (2 ans) <em class="edu-date">2022-2024</em>',
             'edu.club.title': 'Robot Club Toulon',
             'edu.club.place': 'IUT · La Garde',
             'edu.club.text':  'Club participant à la RoboCup, plusieurs titres à son actif. Mes travaux portent principalement sur la planification de trajectoire et la locomotion des humanoïdes.',
@@ -369,11 +400,11 @@
             'ref.2.text': 'J\'ai travaillé sur de nombreux projets et travaux pratiques avec Timm à SeaTech. C\'est un partenaire très travailleur et fiable sur lequel on peut toujours compter. Son professionnalisme et ses compétences en mécatronique sont de vrais atouts pour n\'importe quelle équipe. Je le recommanderais sans hésiter.',
             'ref.2.role': 'Partenaire de projet',
 
-            'contact.desc': 'Actuellement à la recherche d\'un <strong>stage de 6 mois</strong> à partir de 2027,<br>Ouvert aux opportunités en contrôle-commande, ingénierie système, IA pour la robotique et, si possible, une thèse CIFRE en entreprise.',
+            'contact.desc': 'Actuellement à la recherche d\'un <strong>stage de 6 mois</strong> à partir de 2027,<br>Ouvert aux opportunités en commande-contrôle, ingénierie système, IA pour la robotique et, si possible, une thèse CIFRE en entreprise.',
             'contact.location': 'FRANCE, Toulon',
 
             'sk.title':        'Compétences & Outils',
-            'sk.subtitle':     'Certifications, compétences, outils et domaines d\'application derrière les projets en robotique, systèmes embarqués et IA.',
+            'sk.subtitle':     'Certifications, compétences, outils et domaines d\'application derrière mes projets en robotique, systèmes embarqués et IA.',
             'sk.back':         '\u2190 Portfolio',
             'sk.nav.certs':    'Certifications',
             'sk.nav.skills':   'Compétences',
@@ -443,7 +474,7 @@
             'sk.tools.tensorflow.text':'Framework de machine learning pour la construction et l\'entraînement de réseaux de neurones.',
             'sk.tools.mplab.text': 'IDE Microchip pour la programmation PIC / dsPIC.',
 
-            'sk.domains.lead': 'Les domaines où se rejoignent projets, stages et études.',
+            'sk.domains.lead': 'Les domaines où se rejoignent mes projets, stages et études.',
             'sk.domains.1.title': 'Défense & Sécurité',
             'sk.domains.1.text':  'Mineure Défense. Conférences sur la géostratégie, la cybersécurité et l\'architecture navale.',
             'sk.domains.1.tools':  'LaTeX · Excel',
@@ -465,7 +496,7 @@
             'sk.domains.7.title': 'Modélisation & Simulation',
             'sk.domains.7.text':  'Gazebo, Simulink, dynamique véhicule et Isaac Sim / Lab / MuJoCo.',
             'sk.domains.7.tools':  'Gazebo · Simulink · MATLAB',
-            'sk.domains.8.title': 'Contrôle-Commande',
+            'sk.domains.8.title': 'Commande-Contrôle',
             'sk.domains.8.text':  'Contrôle de vitesse et de cap (PID).',
             'sk.domains.8.tools':  'MATLAB · Simulink · Python',
             'sk.domains.9.title': 'R&D & Prototypage',
@@ -475,20 +506,18 @@
             'sk.domains.10.text': 'Systèmes subsea et contrôle de ROV — Python, ROS 2.',
             'sk.domains.10.tools': 'Python · ROS 2 · C++',
 
-            'ap.title':  'TOUS LES PROJETS',
+            'ap.title':  'TOUS MES PROJETS',
             'ap.filter.all':      'Tous',
             'ap.filter.robotics': 'Robotique',
             'ap.filter.ai':       'IA & Données',
             'ap.filter.embedded': 'Embarqué',
-            'ap.filter.control':  'Commande',
-            'ap.github': 'GITHUB',
             'ap.report': 'RAPPORT',
             'ap.notebook': 'Notebook',
             'ap.back': 'Retour au portfolio',
             'ap.copyright': '\u00a9 2026 Timm CLAVERIE-',
 
             'ap.p1.title': 'Surveillance Maritime CS GROUP',
-            'ap.p1.desc':  'Développement d\'une banque d\'images traitées par IA pour optimiser la surveillance. Rôle : création de la base de données et de l\'interface homme-machine.',
+            'ap.p1.desc':  'Développement d\'une banque d\'images traitées par IA pour optimiser la surveillance. Mon rôle : création de la base de données et de l\'interface homme-machine.',
             'ap.p2.title': 'Plateforme Drone Embarquée',
             'ap.p2.desc':  'Odométrie obtenue via une plateforme de collecte de données visuo-inertielles. Benchmarking de fusion de capteurs. Synchronisation des capteurs. Système sans GPS. Architecture ROS2',
             'ap.p3.title': 'Robot Mobile Autonome',
@@ -502,17 +531,15 @@
             'ap.p7.title': 'Traitement d\'image',
             'ap.p7.desc':  'Vision industrielle, télédétection et cartographie marine avec Python OpenCV',
             'ap.p8.title': 'Trajectoire Spline pour Robots de Compétition',
-            'ap.p8.desc':  'Tentative d\'amélioration du déplacement des robots du RCT via un calcul de B-Spline embarqué. Système de trajectographie à 50Hz 2D et 3D. Le projet a abouti à un système de contrôle vitesse et pose pour drone volant.',
+            'ap.p8.desc':  'Amélioration du déplacement du robot RCT via un calcul de B-Spline embarqué. Modèle Python embarqué recalculé 50 fois par seconde.',
             'ap.p9.title': 'Détection de Fraude',
             'ap.p9.desc':  'Analyse du jeu de données de transactions par carte bancaire. Machine learning, méthodes d\'évaluation et explicabilité des modèles.',
             'ap.p10.title': 'Suivi 3D',
             'ap.p10.desc':  'Travail sur la reconnaissance d\'objets YOLO, un système de vision stéréo, la calibration par ArUcos, et le suivi et positionnement 3D en temps réel.',
             'ap.p11.title': 'Contrôle Commande Pendule Rigide',
             'ap.p11.desc':  'Modélisation et contrôle commande d\'un système de pendule rigide : MIL, SIL et HIL.',
-            'ap.p12.title': 'Systèmes ABS / EBD',
-            'ap.p12.desc':  'Système antiblocage des roues (ABS) et répartition électronique de freinage (EBD) : régulation du glissement des roues et répartition de l\'effort de freinage.',
-            'ap.p13.title': 'Asservissement de Moteurs',
-            'ap.p13.desc':  'Asservissement de moteurs électriques : pilotage d\'un moteur triphasé à pôles lisses et d\'un moteur à courant continu.',
+            'ap.p12.title': 'Système de Trajectographie Spline',
+            'ap.p12.desc':  'Système de trajectographie par B-Spline 2D et 3D initialement pour le club de robot, le projet a abouti à un système de contrôle vitesse et pose pour drone.',
         }
     };
 
@@ -523,8 +550,7 @@
     let currentLang = (stored === 'fr' || stored === 'en') ? stored : 'en';
 
     function syncLoaderMessages(lang) {
-        if (!translations[lang] || !translations[lang]['loader.messages']) return;
-        window.__loaderMessages = window.__loaderMessages || [];
+        if (!window.__loaderMessages || !translations[lang] || !translations[lang]['loader.messages']) return;
         const msgs = translations[lang]['loader.messages'];
         window.__loaderMessages.length = 0;
         msgs.forEach(m => window.__loaderMessages.push(m));
@@ -611,3 +637,5 @@
         applyLanguage(currentLang);
     });
 })();
+
+

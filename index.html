@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,8 +12,7 @@
 
     <meta property="og:title" content="Timm Claverie - Portfolio Ingénieur">
     <meta property="og:description" content="Étudiant ingénieur spécialisé en Systèmes Embarqués, Robotique et IA.">
-    <meta property="og:image" content="https://timm-clv.github.io/mon-portfolio/ref/p3.jpg">
-    <meta name="twitter:image" content="https://timm-clv.github.io/ref/p3.jpg">
+    <meta property="og:image" content="https://timm-clv.github.io/mon-portfolio/ref/TC.png">
     <meta property="og:url" content="https://timm-clv.github.io/">
     <meta property="og:type" content="website">
 
@@ -54,6 +54,7 @@
       ]
     }
     </script>
+    <link rel="stylesheet" href="event.css">
 </head>
 <body>
 
@@ -129,16 +130,19 @@
             </div>
         </div>
 
-    </div>
+        </div>
+            <a href="#zone-1" class="btn-tube btn-contact btn-next-loader">
+                <span class="btn-icon-emoji">➡️</span>
+                <span data-i18n="loader.next">Next</span>
+            </a>
+        </div>
 
-    <a href="#zone-1" class="btn-tube btn-contact btn-next-loader">
-        <span class="btn-icon-emoji">➡️</span>
-        <span data-i18n="loader.next">Next</span>
-    </a>
+    </div>
 
     <nav id="main-nav" class="main-nav">
         <ul>
             <li><a href="#about"      data-i18n="nav.about">About</a></li>
+            <li><a href="#events"     data-i18n="nav.event">Event</a></li>
             <li><a href="#projects"   data-i18n="nav.projects">Projects</a></li>
             <li><a href="#internship" data-i18n="nav.internship">Internships</a></li>
             <li><a href="#education"  data-i18n="nav.education">Education</a></li>
@@ -262,6 +266,73 @@
 
 
 
+    <!-- ================= EVENT ================= -->
+    <div class="grid-divider">
+    <div class="grid-cross left">+</div>
+    <div class="grid-line-horizontal"></div>
+    <h2 class="grid-title">
+        <span class="gold-square"></span><span data-i18n="title.event">EVENT</span>
+    </h2>
+    <div class="grid-line-horizontal"></div>
+    <div class="grid-cross right">+</div>
+    </div>
+
+    <section class="content event-section" id="events" style="padding: 0; width: 100%;">
+        <div class="event-bg" aria-hidden="true"></div>
+        <div class="event-inner">
+
+            <div class="event-panel event-main">
+                <div class="event-head">
+                    <div class="event-logo"><img src="ref/roboclub.jpg" alt="Robot Club Toulon (RCT)"></div>
+                    <div>
+                        <span class="event-kicker" data-i18n="event.kicker">Adopt AI 2026 &middot; Grand Palais, Paris</span>
+                        <h3 class="event-title" data-i18n="event.title">Winner – Hackathon Humanoid Defense Robot</h3>
+                        <span class="event-team" data-i18n="event.team">Robot Club Toulon (RCT) team</span>
+                    </div>
+                </div>
+                <p class="event-intro" data-i18n="event.intro"></p>
+                <ul class="event-list">
+                    <li data-i18n="event.b1"></li>
+                    <li data-i18n="event.b2"></li>
+                    <li data-i18n="event.b3"></li>
+                </ul>
+            </div>
+
+            <div class="event-panel event-met">
+                <h4 class="event-met-title" data-i18n="event.met.title">Met to understand real operational needs</h4>
+                <ul class="event-met-list">
+                    <li data-i18n="event.m1"></li>
+                    <li data-i18n="event.m2"></li>
+                    <li data-i18n="event.m3"></li>
+                    <li data-i18n="event.m4"></li>
+                    <li data-i18n="event.m5"></li>
+                    <li data-i18n="event.m6"></li>
+                    <li data-i18n="event.m7"></li>
+                </ul>
+            </div>
+
+            <div class="event-gallery">
+                <button type="button" class="event-nav prev" aria-label="Previous">&#8249;</button>
+                <button type="button" class="event-nav next" aria-label="Next">&#8250;</button>
+                <div class="event-track">
+                    <div class="event-slide">
+                        <video controls playsinline preload="metadata" poster="ref/event/recap-poster.jpg">
+                            <source src="ref/event/recap.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="event-slide"><img src="ref/event/g5.jpg" alt="Pont Alexandre III, Paris" loading="lazy"></div>
+                    <div class="event-slide"><img src="ref/event/g6.jpg" alt="Équipe RCT au travail sur ordinateurs, Adopt AI 2026" loading="lazy"></div>
+                    <div class="event-slide"><img src="ref/event/g1.jpg" alt="Équipe RCT sur scène, Adopt AI 2026" loading="lazy"></div>
+                    <div class="event-slide"><img src="ref/event/g2.jpg" alt="Remise du prix, Hackathon Humanoid Defense Robot" loading="lazy"></div>
+                    <div class="event-slide"><img src="ref/event/g3.jpg" alt="Équipe RCT sur la Seine, Paris" loading="lazy"></div>
+                    <div class="event-slide"><img src="ref/event/g7.jpg" alt="Échange avec un visiteur, Adopt AI Hackathons" loading="lazy"></div>
+                </div>
+                <div class="event-dots"></div>
+            </div>
+
+        </div>
+    </section>
+
     <!-- ================= PROJECTS ================= -->
     <div class="grid-divider">
     <div class="grid-cross left">+</div>
@@ -311,7 +382,7 @@
                 <div class="hud-card hud-card-mini" data-type="video" data-src="ref/csgroup.mp4"
                     data-i18n-title="prj.5.title" data-i18n-desc="prj.5.desc"
                     data-title="Optimisation of Maritime Surveillance"
-                    data-desc="Group project combining AI image processing and data management. <br> Role: design of a PostgreSQL data table and a Human-Machine Interface (HMI)."
+                    data-desc="Group project combining AI image processing and data management. <br> My role: designing a data table in PostgreSQL and a Human-Machine Interface (HMI)."
                     data-link="ref/report/CS_Group.pdf">
                     <div class="mini-thumb"><img src="ref/image1.jpg" alt=""></div>
                     <div class="mini-body">
@@ -387,9 +458,9 @@
             <div class="projects-side-grid">
 
                 <div class="hud-card hud-card-mini" data-type="video" data-src="ref/spline.mp4"
-                    data-i18n-title="prj.10.panel.title" data-i18n-desc="prj.10.panel.desc"
-                    data-title="Embedded NN B-Spline Trajectory Planner"
-                    data-desc="2D and 3D trajectory-tracking system at 50Hz. Robot trajectory optimisation via a neural network."
+                    data-i18n-title="prj.4.title" data-i18n-desc="prj.4.desc"
+                    data-title="Spline Trajectory System"
+                    data-desc="2D and 3D B-Spline trajectory system initially for the robotics club; the project evolved into a speed and pose control system for drones."
                     data-link="https://github.com/timm-clv/spline">
                     <div class="mini-thumb"><img src="ref/spline.png" alt=""></div>
                     <div class="mini-body">
@@ -401,8 +472,7 @@
                 <div class="hud-card hud-card-mini" data-type="image" data-src="ref/creditcards.jpg"
                     data-i18n-title="prj.8.title" data-i18n-desc="prj.8.desc"
                     data-title="Machine Learning : Fraud detection"
-                    data-desc="Analysis of the dataset containing credit card transactions. <br> Evaluation methods and model explainability."
-                    data-link="ref/report/Atelier IA.pdf">
+                    data-desc="Analysis of the dataset containing credit card transactions. <br> Evaluation methods and model explainability.">
                     <div class="mini-thumb"><img src="ref/creditcards.jpg" alt=""></div>
                     <div class="mini-body">
                         <span class="mini-id">08</span>
@@ -431,7 +501,7 @@
 
     <div class="see-all-cta">
         <a href="all-projects.html" class="btn-sober">
-            <span data-i18n="projects.seeAll">See all projects</span>
+            <span data-i18n="projects.seeAll">See all my projects</span>
             <span class="btn-sober-arrow">&rarr;</span>
         </a>
     </div>
@@ -814,6 +884,7 @@
 
     <script src="loader.js"></script>
     <script src="i18n.js"></script>
+    <script src="event.js" defer></script>
     <script src="main.js" defer></script>
     <script src="grid-gaps.js" defer></script>
     <script type="module" src="scene3D2_decrypte.js"></script>
@@ -828,3 +899,5 @@
 
 </body>
 </html>
+
+
