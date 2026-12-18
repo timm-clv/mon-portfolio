@@ -1,14 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>All Projects - Timm Claverie</title>
-    
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="panels.css">
-    <link rel="stylesheet" href="projects.css">
-    <link rel="stylesheet" href="fonts.css">
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/projects.css">
+    <link rel="stylesheet" href="css/fonts.css">
     <link rel="icon" type="image/png" href="ref/TC.png">
 </head>
 <body>
@@ -18,13 +17,13 @@
 
     <!-- Sélecteur de langue -->
     <div class="lang-switch">
-        <button type="button" class="btn-icon btn-lang" data-lang="fr" aria-label="Français">FR</button>
-        <button type="button" class="btn-icon btn-lang active" data-lang="en" aria-label="English">EN</button>
+        <button type="button" class="btn-icon btn-lang active" data-lang="fr" aria-label="Français">FR</button>
+        <button type="button" class="btn-icon btn-lang" data-lang="en" aria-label="English">EN</button>
     </div>
 
     <header class="projects-header">
         <h1 class="neon-gold-title" data-i18n="ap.title">ALL PROJECTS</h1>
-        
+
         <div class="filter-container">
             <button class="btn-filter active" data-filter="all"      data-i18n="ap.filter.all">All</button>
             <button class="btn-filter"        data-filter="robotics" data-i18n="ap.filter.robotics">Robotics</button>
@@ -35,7 +34,7 @@
     </header>
 
     <main class="projects-grid-container">
-        
+
         <div class="project-card" data-category="">
             <div class="card-image">
                 <img src="ref/image1.jpg" alt="Projet 1">
@@ -157,8 +156,6 @@
             </div>
         </div>
 
-
-
         <div class="project-card" data-category="control">
             <div class="card-image">
                 <img src="ref/abs_ebd.png" alt="ABS / EBD braking systems">
@@ -188,7 +185,8 @@
         <a href="./" class="footer-link" data-i18n="ap.back">Back to portfolio</a>
     </footer>
 
-    <script src="projects.js"></script>
-    <script src="i18n.js"></script>
+    <script src="js/protect.js"></script>
+    <script src="js/projects.js"></script>
+    <script src="js/i18n.js"></script>
 </body>
 </html>

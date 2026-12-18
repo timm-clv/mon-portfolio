@@ -35,7 +35,7 @@
 (function () {
     const marquees = document.querySelectorAll('.marquee');
     if (!marquees.length) return;
-    
+
     function setup(m) {
         const track = m.querySelector('.mq-track');
         const first = track.querySelector('.mq-group');

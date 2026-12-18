@@ -1,9 +1,9 @@
 /* =====================================================================
-   formal.css  -  page skills.html (Certifications, Skills, Tools, Domains)
-   Charge APRES responsive.css, style.css et panels.css.
+   skills.css  -  page skills.html (Certifications, Skills, Tools, Domains)
+   Charge APRES responsive.css et base.css.
    Ne modifie PAS les traits pointillés : seules les COULEURS des titres
    et des croix sont surchargées localement dans .light-zone (contraste
-   sur fond clair). La géométrie et le tiret restent ceux de style.css.
+   sur fond clair). La géométrie et le tiret restent ceux de base.css.
    Sommaire :
      1. Variables + page
      2. Barre de navigation
@@ -17,7 +17,7 @@
 
 /* ---------- 1. VARIABLES + PAGE ---------- */
 .skills-page {
-    --zone-peak: #3a4149;          /* ← même "peak" que .light-wrap (upgrades.css) */
+    --zone-peak: #3a4149;          /* ← même "peak" que .light-wrap (home.css) */
     --gold-color: #cda47d;         /* même or que all-projects.html */
     background-color: #000f16;
     color: #fff;
@@ -57,12 +57,6 @@
     box-sizing: border-box;
     padding-left: calc(var(--grid-margin) + 1.5rem);
     padding-right: calc(var(--grid-margin) + 1.5rem);
-}
-.sk-hero {
-    justify-content: flex-start;
-    padding-top: 100px;
-    padding-bottom: 2.4rem;
-    background: #000f16;              /* le dégradé commence APRÈS le texte (voir .sk-fade-in) */
 }
 .sk-hero {
     justify-content: flex-start;
@@ -130,10 +124,6 @@
     background: #000f16;          /* identique aux extrémités du dégradé */
 }
 
-
-
-
-
 /* Titre doré : identique à "ALL MY PROJECTS" (projects.css) */
 .sk-hero h1.neon-gold-title {
     font-family: sans-serif;
@@ -154,7 +144,7 @@
     position: relative;
     z-index: 3;
 
-    /* Exactement la même courbe que .light-wrap::before (upgrades.css) */
+    /* Exactement la même courbe que .light-wrap::before (home.css) */
     background: linear-gradient(to bottom,
         #000f16 0,
         #14181e 14vh,
@@ -211,8 +201,8 @@
     max-width: 1280px;
     margin: 0 auto;
 }
-.fs-text   { flex: 1 1 54%; min-width: 0; }
-.fs-visual { flex: 1 1 42%; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.fs-text   { min-width: 0; }
+.fs-visual { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 
 .fs-lead {
     margin: 0 0 1.6rem;
@@ -221,21 +211,15 @@
     color: var(--lz-muted);
 }
 .fs-subtitle {
-    margin: 1.8rem 0 1rem;
     padding-bottom: 0.45rem;
     border-bottom: 1px solid var(--lz-line);
     font-family: monospace;
     font-size: 0.78rem;
     letter-spacing: 3px;
     text-transform: uppercase;
-    color: var(--lz-teal);
 }
 .fs-subtitle:first-child { margin-top: 0; }
-
-.fs-entry { margin: 0 0 1.5rem; }
 .fs-entry-title {
-    margin: 0 0 0.3rem;
-    font-size: 1.3rem;
     font-weight: 400;
     line-height: 1.3;
     color: var(--lz-accent);
@@ -263,25 +247,21 @@
 .fs-key li {
     counter-increment: key;
     position: relative;
-    padding: 0.7rem 0 0.7rem 3rem;
     border-bottom: 1px solid var(--lz-line);
-    font-size: 1.05rem;
     color: var(--lz-text);
 }
 .fs-key li::before {
     content: counter(key, decimal-leading-zero);
     position: absolute;
     left: 0;
-    top: 0.82rem;
     font-family: monospace;
     font-size: 0.8rem;
     letter-spacing: 1px;
-    color: var(--lz-gold); 
+    color: var(--lz-gold);
 }
 
 /* outils : 2 colonnes */
 .fs-tools-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
-.fs-tools-list .fs-entry-title { font-size: 1.1rem; }
 .fs-badge {
     display: inline-block;
     margin-left: 8px;
@@ -296,7 +276,7 @@
 }
 .fs-tools-list .is-featured .fs-entry-title { font-weight: 600; }
 
-/* style.css impose aux ids #certs, #skills, #tools, #domains un padding
+/* base.css impose aux ids #certs, #skills, #tools, #domains un padding
    "4rem 0" et display:flex : on reprend la main avec une spécificité plus forte */
 #certs.fs, #skills.fs, #tools.fs, #domains.fs {
     display: block;
@@ -386,7 +366,7 @@
     border-left: 4px solid var(--lz-accent);
 }
 .fs-score strong { font-size: 2rem; font-weight: 300; color: var(--lz-text); }
-.fs-score span   { font-family: monospace; font-size: 0.85rem; letter-spacing: 2px; color: var(--lz-teal); }
+.fs-score span   { font-family: monospace; font-size: 0.85rem; letter-spacing: 2px; }
 
 /* ---------- 7. BANDEAUX DÉFILANTS ---------- */
 .marquee {
@@ -505,8 +485,6 @@
     .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
 }
 
-
-
 /* "+" fixes persistants sous la nav */
 .fixed-cross {
     position: fixed;
@@ -516,10 +494,6 @@
     color: #8892a0;              /* gris neutre visible sur fond sombre et clair */
     text-shadow: none;
 }
-
-
-
-
 
 /* ---------------------------------------------------------------------
    TOOLS : deux colonnes de bandeaux verticaux, sens opposés
@@ -607,7 +581,6 @@
 
 /* Les chips "is-wide" et "is-score" n'ont plus besoin d'être élargis */
 #tools .marquee .mq-chip.is-wide { width: 100%; }
-
 
 /* Textes demandés en blanc gras (au lieu du cyan) */
 .fs-subtitle {

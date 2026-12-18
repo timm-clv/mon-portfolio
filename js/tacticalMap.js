@@ -1,3 +1,4 @@
+
 // tacticalMap.js - Mise à jour : Collines, Drone Shahed et Viseur fixe
 
 import * as THREE from 'three';
@@ -172,3 +173,10 @@ export function initTacticalMap() {
     });
     observer.observe(canvas);
 }
+
+/* Démarrage (auparavant dans un <script type="module"> inline de index.html) */
+document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+        initTacticalMap();
+    }, 500);
+});

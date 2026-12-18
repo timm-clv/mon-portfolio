@@ -1,4 +1,185 @@
 /* =====================================================================
+   home.js  -  Scripts de index.html (chargé en "defer")
+   Contient : event.js (galerie Événement + dégradé de la zone claire)
+            + main.js  (projets, tactical map, nav, scroller, pied de page…)
+   Le blocage du clic droit est dans protect.js ; le loader dans loader.js.
+   ===================================================================== */
+
+/* =====================================================================
+   event.js  -  Galerie défilante de la section Événement
+   (flèches, points, glisser au doigt, plein écran photo, pause vidéo)
+   ===================================================================== */
+(function () {
+    'use strict';
+
+    function init() {
+        var gallery = document.querySelector('.event-gallery');
+        if (!gallery) return;
+
+        var track  = gallery.querySelector('.event-track');
+        var slides = Array.prototype.slice.call(track.querySelectorAll('.event-slide'));
+        var prev   = gallery.querySelector('.event-nav.prev');
+        var next   = gallery.querySelector('.event-nav.next');
+        var dotsEl = gallery.querySelector('.event-dots');
+        var current = 0;
+
+        var dots = slides.map(function (_, i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.setAttribute('aria-label', 'Slide ' + (i + 1));
+            b.addEventListener('click', function () { go(i); });
+            dotsEl.appendChild(b);
+            return b;
+        });
+
+        function setActive(i) {
+            current = i;
+            dots.forEach(function (d, k) { d.classList.toggle('active', k === i); });
+            // met en pause la vidéo quand on la quitte
+            slides.forEach(function (s, k) {
+                var v = s.querySelector('video');
+                if (v && k !== i) v.pause();
+            });
+        }
+
+        function go(i) {
+            i = (i + slides.length) % slides.length;
+            track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+            setActive(i);
+        }
+
+        prev.addEventListener('click', function () { go(current - 1); });
+        next.addEventListener('click', function () { go(current + 1); });
+
+        // synchronise les points quand on glisse
+        var timer = null;
+        track.addEventListener('scroll', function () {
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+                var w = slides[0].getBoundingClientRect().width;
+                var i = Math.round(track.scrollLeft / (w + 16));
+                if (i !== current && i >= 0 && i < slides.length) setActive(i);
+            }, 80);
+        }, { passive: true });
+
+        // plein écran photo
+        var box = document.createElement('div');
+        box.className = 'event-lightbox';
+        box.innerHTML = '<img alt="">';
+        document.body.appendChild(box);
+        var boxImg = box.querySelector('img');
+        box.addEventListener('click', function () { box.classList.remove('open'); });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') box.classList.remove('open');
+        });
+        slides.forEach(function (s) {
+            var img = s.querySelector('img');
+            if (!img) return;
+            img.addEventListener('click', function () {
+                boxImg.src = img.currentSrc || img.src;
+                boxImg.alt = img.alt;
+                box.classList.add('open');
+            });
+        });
+
+        setActive(0);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+})();
+
+/* =====================================================================
+   Dégradé de fond (bleu -> gris) de la zone .light-wrap
+   Les paliers du dégradé d'origine sont en % de la hauteur totale ; en ajoutant
+   la section Événement, la page est plus haute et le dégradé était décalé.
+   Ici on recalcule les paliers en pixels : le dégradé est identique à l'original
+   jusqu'à la section Événement, reste constant pendant celle-ci, puis reprend
+   exactement comme avant à partir de Projects.
+   ===================================================================== */
+(function () {
+    'use strict';
+
+    // Dégradé d'origine (home.css) : [couleur RGB, position en % de l'ancienne hauteur]
+    var STOPS = [
+        [[0x00, 0x0f, 0x16],   0],
+        [[0x0a, 0x14, 0x18],   5],
+        [[0x14, 0x1c, 0x24],  10],
+        [[0x2a, 0x32, 0x3c],  12],
+        [[0x4a, 0x52, 0x5c],  15],
+        [[0x7a, 0x82, 0x8c],  20],
+        [[0xa8, 0xb0, 0xb8],  25],
+        [[0xd0, 0xd6, 0xdc],  90],
+        [[0xee, 0xf1, 0xf4],  95],
+        [[0xff, 0xff, 0xff], 100]
+    ];
+
+    function top(el, root) {                 // position verticale de el dans root
+        var y = 0;
+        while (el && el !== root) { y += el.offsetTop || 0; el = el.offsetParent; }
+        return y;
+    }
+    function css(c) { return 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')'; }
+    function mix(a, b, t) {
+        return [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * t); });
+    }
+
+    function update() {
+        var wrap   = document.querySelector('.light-wrap');
+        var evSec  = document.getElementById('events');
+        var prSec  = document.getElementById('projects');
+        if (!wrap || !evSec || !prSec) return;
+
+        var evDiv = evSec.previousElementSibling;           // trait + titre EVENT
+        var prDiv = prSec.previousElementSibling;           // trait + titre PROJECTS
+        if (!evDiv || !prDiv) return;
+        if (getComputedStyle(wrap).position === 'static') return;
+
+        var H  = wrap.offsetHeight;
+        var Ye = top(evDiv, wrap);                            // début de la section Événement
+        var E  = top(prDiv, wrap) - Ye;                       // hauteur ajoutée par Événement
+        if (E <= 0 || H - E <= 0) return;
+        var H0 = H - E;                                       // hauteur d'origine
+
+        var out = [];
+        var inserted = false;
+        for (var i = 0; i < STOPS.length; i++) {
+            var y = STOPS[i][1] / 100 * H0;
+            if (y <= Ye) {
+                out.push([STOPS[i][0], y]);
+            } else {
+                if (!inserted) {                              // palier constant pendant Événement
+                    var p = STOPS[i - 1], n = STOPS[i];
+                    var y0 = p[1] / 100 * H0;
+                    var col = mix(p[0], n[0], (Ye - y0) / (y - y0));
+                    out.push([col, Ye]);
+                    out.push([col, Ye + E]);
+                    inserted = true;
+                }
+                out.push([STOPS[i][0], y + E]);
+            }
+        }
+        var g = out.map(function (s) { return css(s[0]) + ' ' + s[1].toFixed(1) + 'px'; }).join(', ');
+        wrap.style.setProperty('--lw-gradient', 'linear-gradient(to bottom, ' + g + ')');
+    }
+
+    var pending = false;
+    function schedule() {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(function () { pending = false; update(); });
+    }
+    document.addEventListener('DOMContentLoaded', schedule);
+    window.addEventListener('load', schedule);
+    window.addEventListener('resize', schedule);
+    if (window.ResizeObserver) {
+        var w = document.querySelector('.light-wrap');
+        if (w) new ResizeObserver(schedule).observe(w);
+    }
+    schedule();
+})();
+
+/* =====================================================================
    FILETS DE SÉCURITÉ MOBILE (ex-mobile-safety.js)
    Garantit que la page ne reste jamais verrouillée ni recouverte, même si
    le modèle 3D est lent ou ne se charge pas (réseau mobile, CDN indisponible).
@@ -33,11 +214,10 @@
     }, { passive: true });
 })();
 
-
 // main.js - désobfusqué
 
 document.addEventListener('DOMContentLoaded', function() {
-    
+
     // =========================================================
     // 1. VIDÉOS DES PROJETS
     //    Avant : chaque clic téléchargeait la vidéo entière via fetch()
@@ -54,7 +234,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const _0x419608 = document.querySelectorAll('.panel-2d--clickable');
     const _0x282064 = document.querySelectorAll('.neon-circle-image--clickable');
     const _0x177404 = [..._0x419608, ..._0x282064];
-    
+
     _0x177404.forEach(_0x5c78b9 => {
         _0x5c78b9.addEventListener('click', () => {
             const _0x273173 = _0x5c78b9.dataset.href;
@@ -70,62 +250,46 @@ document.addEventListener('DOMContentLoaded', function() {
 document.addEventListener('DOMContentLoaded', () => {
     const originalVideo = document.getElementById('bg-video-z1');
     const loopBuffer = document.getElementById('loop-buffer');
-    
+
     if (originalVideo && loopBuffer) {
         // 1. On clone l'élément vidéo existant (et ses enfants <source>)
         const clonedVideo = originalVideo.cloneNode(true);
-        
+
         // 2. On retire l'ID (un ID doit être unique) et on ajoute ta classe CSS
         clonedVideo.removeAttribute('id');
         clonedVideo.classList.add('clone-video');
-        
+
         // 3. On force l'autoplay sur ce clone
-        clonedVideo.autoplay = true; 
-        
+        clonedVideo.autoplay = true;
+
         // 4. On l'insère au tout début de la section loop-buffer
         loopBuffer.insertBefore(clonedVideo, loopBuffer.firstChild);
     }
 });
 
 const hudCards=document.querySelectorAll('.hud-card'),screenWrapper=document.getElementById('tactical-wrapper'),contentLayer=document.getElementById('tactical-content-layer'),screenImg=document.getElementById('screen-img'),screenVideo=document.getElementById('screen-video'),screenTitle=document.getElementById('screen-title'),screenDesc=document.getElementById('screen-desc'),screenLink=document.getElementById('screen-link');
-function _0x568b(_0x5ae782,_0xe46b28) {
- _0x5ae782=_0x5ae782-0x117;
- const _0xd7da3c=_0xd7da();
- let _0x568bd8=_0xd7da3c[_0x5ae782];
- return _0x568bd8;
- 
-}
 function triggerGlitch() {
  contentLayer&&(contentLayer.classList.remove('glitch-anim'),void contentLayer.offsetWidth,contentLayer.classList.add('glitch-anim'));
- 
+
 }
 function closeTacticalScreen() {
  if(screenWrapper)screenWrapper.classList.remove('active-mode');
  if(contentLayer)contentLayer.style.display='none';
  if(screenVideo)screenVideo.pause();
  hudCards.forEach(_0x1fb1a5=>_0x1fb1a5.classList.remove('active'));
- 
-}
-function _0xd7da() {
- const _0x215555=['catch','50%','cert-links','Erreur lecture auto:','div','F12','keydown','innerWidth','opacity','unobserve','screen-video','data-project','pointerEvents','transform 0.5s cubic-bezier(0.23, 1, 0.32, 1)','deg) \x0a scale(1.02)\x0a ','>> STOP !','1537017AQanwo','video','_blank','contextmenu','active-mode','active-link','>> ACCESS_DENIED','data-desc','.domain-card, ','flex','.cert-terminal-head','364dXUAlk','opacity 0.3s ease','#main-nav ul li a','Lecture auto bloquée par le navigateur','load','#main-nav a','Démarrage du préchargement des vidéos tactiques...','scrollTo','.btn-text','zone-1','left','10000','desc','tactical-wrapper','var(--neon-red)','screen-desc','href','2px','documentElement','24195zmwNiY','isIntersecting','monospace','modal-img','img','.cyber-btn-expand','link','data-link','Vidéo préchargée en mémoire : ','body','>> STOP RIGHT CLICKING !','1003836JnaRqo','bold','1YpGGdL','34812zNxRnm','unlocked','block','oncanplaythrough','.loader','Ouverture de : ','modal-title','offsetWidth','skill-modal-overlay','overflow','DOMContentLoaded','translateY(0)','dataset','title','.neon-circle-image--clickable','preventDefault','tactical-content-layer','querySelectorAll','.term-status','then','.skill-card, ','CLOSE','>> COMMAND_BLOCKED: ','cert-trigger','underline','mouseenter','classList','modal-link','none','screen-img','shiftKey','clientY','log','2729952nIQfDc','click','target','pause','hidden','.mission-file, ','active','add','HIDE','1px solid #E13C4C','mouseleave','addEventListener','innerText','y mandatory','mousemove','getElementById','observe','inline-block','ACCESS_REPORT_DATA','modal-desc','>> WHY :( ?','.panel-2d--clickable','blob','length','CLOSED','ctrlKey','6px 12px','querySelector','transition','0.85rem','style','toUpperCase','innerHTML','remove','textDecoration','\x0a perspective(1000px) \x0a rotateX(0deg) \x0a rotateY(0deg) \x0a scale(1)\x0a ','auto','translateY(30px)','rgba(10, 15, 20, 0.95)','play','Boucle atteinte : Téléportation vers le haut !','nowrap','getAttribute','glitchText 0.2s linear','type','open','contains','appendChild','forEach','error','glitch-anim','ACCESS_REPORT','#fff','display','screen-title','src','stopPropagation','8715xHsvsa','>> ACCESS_DENIED: SHORTCUT_DISABLED','createElement','.text-container','.cert-trigger-btn .btn-text','transform','clientX','OPENED','width','3741243VDSGoL','key','.hud-card[data-type="video"]','scrollSnapType','>> WHY DO YOU RIGHT CLICK ?','color','#E13C4C','data-title','90naYuoi','toggle','bg-video-z1','assign','0px','Escape','fixed','654UFLtgc','borderColor','height'];
- _0xd7da=function() {
- return _0x215555;
- 
- };
- return _0xd7da();
- 
+
 }
 function openTacticalScreen() {
  if(screenWrapper)screenWrapper.classList.add('active-mode');
  if(contentLayer)contentLayer.style.display='block';
- 
+
 }
 hudCards.length>0x0&&(closeTacticalScreen(),hudCards.forEach(_0x723192=> {
  _0x723192.addEventListener('click',()=> {
  if(_0x723192.classList.contains('active')) {
  closeTacticalScreen();
  return;
- 
+
  }
  hudCards.forEach(_0x4798f4=>_0x4798f4.classList.remove('active')),_0x723192.classList.add('active'),openTacticalScreen();
  const _0x5b4f48=_0x723192.dataset.type,_0x54b67f=_0x723192.dataset.src,_0x5dc92b=_0x723192.dataset.title,_0x250422=_0x723192.dataset.desc,_0xf01b6f=_0x723192.dataset.link;
@@ -136,13 +300,13 @@ hudCards.length>0x0&&(closeTacticalScreen(),hudCards.forEach(_0x723192=> {
  console.log('Vidéo prête (buffer ok) -> Lecture');
  if(screenImg)screenImg.style.display='none';
  screenVideo.style.display='block',screenVideo.play().catch(_0x36a4e0=>console.error('Erreur lecture auto:',_0x36a4e0)),screenVideo.oncanplaythrough=null;
- 
+
  })):(screenVideo&&(screenVideo.pause(),screenVideo.style.display='none'),screenImg&&(screenImg.style.display='block',screenImg.src=_0x54b67f));
- 
+
  },0x64);
- 
+
  });
- 
+
 }));
 const expandButtons=document.querySelectorAll('.cyber-btn-expand');
 expandButtons.forEach(_0x5386c2=> {
@@ -154,18 +318,18 @@ expandButtons.forEach(_0x5386c2=> {
  if(_0x353674.classList.contains('open')) {
  if(_0x19a280)_0x19a280.innerText='CLOSE';
  _0x5386c2.style.borderColor='#fff';
- 
+
  }
  else {
  if(_0x19a280)_0x19a280.innerText=_0x2bd820==='log-2'?'ACCESS_REPORT_DATA':'ACCESS_REPORT';
  _0x5386c2.style.borderColor='';
- 
+
  }
- 
+
  }
- 
+
  });
- 
+
 });
 /* =====================================================================
    BLOC REECRIT PROPREMENT (corrections de bugs)
@@ -367,33 +531,6 @@ expandButtons.forEach(_0x5386c2=> {
     }, true);
 })();
 
-const _0x2b13e7=['>> ACCESS_DENIED','>> ERROR','>> PLEASE STOP','>> STOP !','>> WHY DO YOU RIGHT CLICK ?','>> STOP RIGHT CLICKING !','>> WHY :( ?'];
- let _0x5d225f=0x0;
- document.addEventListener('contextmenu',function(_0x55c54e) {
- _0x55c54e.preventDefault();
- const _0x296f4e=_0x2b13e7[_0x5d225f%_0x2b13e7.length];
- _0x5d225f++;
- const _0x283e1b=document.createElement('div');
- _0x283e1b.innerText=_0x296f4e,Object.assign(_0x283e1b.style, {
- 'position':'fixed','top':_0x55c54e.clientY+'px','left':_0x55c54e.clientX+'px','background':'rgba(10, 15, 20, 0.95)','border':'1px solid #E13C4C','color':'#E13C4C','padding':'6px 12px','fontFamily':'monospace','fontSize':'0.85rem','fontWeight':'bold','zIndex':'9999','pointerEvents':'none','borderRadius':'2px','boxShadow':'0 0 15px rgba(225, 60, 76, 0.4)','whiteSpace':'nowrap','animation':'glitchText 0.2s linear'
- }),document.body.appendChild(_0x283e1b),setTimeout(()=> {
- _0x283e1b.style.opacity='0',_0x283e1b.style.transition='opacity 0.3s ease',setTimeout(()=>_0x283e1b.remove(),0x12c);
- 
- },0x4b0);
- 
- }),document.addEventListener('keydown',function(_0x61cb44) {
- _0x47449a=_0x61cb44.key.toLowerCase();
- if(_0x61cb44.key==='F12'||_0x61cb44.ctrlKey&&_0x61cb44.shiftKey&&_0x47449a==='i'||_0x61cb44.ctrlKey&&_0x61cb44.shiftKey&&_0x47449a==='j'||_0x61cb44.ctrlKey&&_0x61cb44.shiftKey&&_0x47449a==='c'||_0x61cb44.ctrlKey&&_0x47449a==='u'||_0x61cb44.ctrlKey&&_0x47449a==='s'||_0x61cb44.ctrlKey&&_0x47449a==='p') {
- _0x61cb44.preventDefault(),_0x61cb44.stopPropagation(),console.warn('>> ACCESS_DENIED: SHORTCUT_DISABLED');
- const _0x3ad271=document.createElement('div');
- _0x3ad271.innerText='>> COMMAND_BLOCKED: '+_0x61cb44.key.toUpperCase(),Object.assign(_0x3ad271.style, {
- 'position':'fixed','top':'50%','left':'50%','transform':'translate(-50%, -50%)','background':'rgba(10, 15, 20, 0.95)','border':'1px solid #E13C4C','color':'#E13C4C','padding':'10px 20px','fontFamily':'monospace','fontWeight':'bold','zIndex':'10000','boxShadow':'0 0 20px rgba(225, 60, 76, 0.6)'
- }),document.body.appendChild(_0x3ad271),setTimeout(()=>_0x3ad271.remove(),0x320);
- 
- }
- 
- });
-
 const footer = document.querySelector('.cinematic-footer .copyright');  // le blocage de scroll se fait au niveau du copyright
 let footerLocked = false;
 
@@ -448,45 +585,6 @@ document.addEventListener('loaderFinished', () => {
     window.addEventListener('load', fitMoreMarquee);
     window.addEventListener('resize', fitMoreMarquee);
 
-    if (window.ResizeObserver) {
-        const mainGrid = document.querySelector('.projects-main-grid');
-        if (mainGrid) new ResizeObserver(fitMoreMarquee).observe(mainGrid);
-    }
-})();
-
-
-/* =====================================================
-   More Projects : capper la hauteur du marquee à celle
-   de la grille Main, pour que la rangée ne soit pas
-   étirée par le contenu empilé du marquee.
-   ===================================================== */
-(function () {
-    function fitMoreMarquee() {
-        const mainGrid    = document.querySelector('.projects-main-grid');
-        const moreMarquee = document.querySelector('.projects-more-marquee');
-        const morePanel   = document.querySelector('.projects-more');
-        if (!mainGrid || !moreMarquee || !morePanel) return;
-
-        // Hauteur réelle de la grille Main (2 rangées de cartes)
-        const mainH = mainGrid.getBoundingClientRect().height;
-        if (mainH < 10) return; // pas encore rendu
-
-        // On cappe le marquee à la hauteur de la grille Main
-        // (≈ 2 hauteurs de carte Main → affiche ~2 cartes "More")
-        const isMobile = window.matchMedia('(max-width: 900px)').matches;
-        moreMarquee.style.maxHeight = (isMobile ? Math.min(mainH, 180) : mainH) + 'px';
-
-    }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', fitMoreMarquee);
-    } else {
-        fitMoreMarquee();
-    }
-    window.addEventListener('load', fitMoreMarquee);
-    window.addEventListener('resize', fitMoreMarquee);
-
-    // Recalcul dès que la grille Main change de taille
     if (window.ResizeObserver) {
         const mainGrid = document.querySelector('.projects-main-grid');
         if (mainGrid) new ResizeObserver(fitMoreMarquee).observe(mainGrid);

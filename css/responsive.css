@@ -1,11 +1,11 @@
 /* À ajouter dans ton CSS pour les écrans < 768px */
 @media (max-width: 768px) {
     /* 1. On cache les bordures décoratives latérales*/
-    .grid-line-horizontal, 
-    .grid-line-vertical, 
+    .grid-line-horizontal,
+    .grid-line-vertical,
     .grid-cross {
-        display: none; 
-    } 
+        display: none;
+    }
 
     /* 2. On s'assure que le corps prend toute la largeur sans scroll horizontal */
     body, html {
@@ -18,11 +18,11 @@
 @media (max-width: 768px) {
     section.content {
         /* !important est nécessaire ici pour écraser le style inline de ton HTML */
-        padding: 3rem 1rem !important; 
+        padding: 3rem 1rem !important;
         width: 100% !important;
         min-height: auto !important; /* Évite les sections trop hautes */
     }
-    
+
 }
 
 /* --- 1. GESTION DE L'ESPACE VIDE --- */
@@ -39,23 +39,6 @@
     }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Fichier : responsive.css */
 
 @media (max-width: 768px) {
@@ -69,12 +52,12 @@
         left: 50% !important;
         top: 15% !important; /* Ajuste selon la hauteur souhaitée */
         transform: translateX(-50%) !important;
-        
+
         /* 2. STYLE "CARTE" (Fond flou) */
         background: rgba(0, 0, 0, 0.6) !important; /* Fond noir à 60% d'opacité */
         backdrop-filter: blur(8px) !important;      /* Le flou derrière */
         -webkit-backdrop-filter: blur(8px) !important; /* Pour Safari/iPhone */
-        
+
         border: 1px solid rgba(255, 255, 255, 0.1) !important; /* Bordure subtile */
         border-radius: 20px !important; /* Coins bien arrondis */
         padding: 25px 15px !important;  /* Espace interne */
@@ -106,7 +89,7 @@
         width: 100% !important;
         text-align: center !important;
         margin-top: 20px !important;
-        
+
         /* Flexbox pour centrer le contenu */
         display: flex !important;
         flex-direction: column !important;
@@ -120,19 +103,6 @@
 
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Fichier : responsive.css */
 
 @media (max-width: 768px) {
@@ -143,39 +113,25 @@
     }
 }
 
-
-
-
-
-
-
-
-
-
-
-
 @media (max-width: 768px) {
 
     /* 1. RÉGLAGE DE L'ESPACEMENT LATÉRAL (MARGES) */
     :root {
         /* C'est ICI que tu modifies l'écartement des lignes par rapport au bord */
         /* 10px = près du bord, 30px = plus centré */
-        --grid-margin: 1px; 
+        --grid-margin: 1px;
     }
 
     /* 2. FORCER L'AFFICHAGE DES LIGNES ET CROIX
     .grid-line-vertical, */
-    .grid-line-horizontal, 
+    .grid-line-horizontal,
     .grid-cross {
         display: block !important;
     }
 
     .grid-cross {
-        transform: translate(-50%, 0px); 
+        transform: translate(-50%, 0px);
     }
-    
-
-
 
     /* 3. APPLIQUER LA NOUVELLE MARGE AUX LIGNES VERTICALES */
     .grid-line-vertical.left, .grid-cross.left {
@@ -186,47 +142,28 @@
     }
 
     /* 4. CORRECTION DU TITRE POUR FAIRE REVENIR LES LIGNES HORIZONTALES */
-    .grid-divider {
-        display: flex !important; /* Active le mode Flex */
+    .grid-divider { /* Active le mode Flex */
         align-items: center !important;
-        justify-content: center !important;
-        width: 100% !important;
     }
 
     h2.grid-title {
         /* CRUCIAL : On remet 'auto' pour qu'il ne prenne pas toute la place */
-        width: auto !important; 
-        
+        width: auto !important;
+
         /* Empêche le titre d'être écrasé */
-        flex-shrink: 0 !important; 
-        
+        flex-shrink: 0 !important;
+
         /* Ajoute un peu d'air autour du texte */
-        margin: 0 10px !important; 
+        margin: 0 10px !important;
     }
 
     .grid-line-horizontal {
         /* Les lignes reprennent l'espace restant */
-        flex-grow: 1 !important; 
-        width: auto !important; 
+        flex-grow: 1 !important;
+        width: auto !important;
         display: block !important;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 @media (max-width: 768px) {
 
@@ -239,28 +176,6 @@
     }
 
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 @media (max-width: 768px) {
     #main-nav {
@@ -284,9 +199,9 @@
         padding: 0 15px;
         gap: 20px;
         /* Cache la barre de scroll moche */
-        scrollbar-width: none; 
+        scrollbar-width: none;
     }
-    
+
     #main-nav ul::-webkit-scrollbar {
         display: none;
     }
@@ -298,19 +213,11 @@
     }
 }
 
-
-
-
-
-
-
-
 @media (max-width: 768px) {
-    .projects-layout-wrapper {
-        width: 100vw; /* Largeur de l'écran */
+    .projects-layout-wrapper { /* Largeur de l'écran */
         overflow-x: hidden;
     }
-    
+
     /* Si le scroller est horizontal, on s'assure qu'il est scrollable au doigt */
     .cyber-scroller {
         overflow-x: auto;
@@ -318,24 +225,8 @@
     }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* * { outline: 1px solid red !important; }
 * { box-sizing: border-box; } */
-
 
 @media (max-width: 768px) {
     /* --- ABOUT ME FIX --- */
@@ -349,7 +240,7 @@
         width: 100% !important; /* Force à prendre la largeur du parent, pas plus */
         min-width: 0 !important; /* Annule toute restriction de taille minimum */
         max-width: 100% !important;
-        
+
         /* On passe le contenu interne en colonne (Image au-dessus, texte en dessous) */
         display: flex !important;
         flex-direction: column !important;
@@ -358,34 +249,32 @@
     }
 
     /* On s'assure que l'image à l'intérieur ne fait pas exploser le cadre */
-    .about-me-image, 
+    .about-me-image,
     .neon-circle-image img {
         max-width: 100% !important;
         height: auto !important;
         margin: 0 auto -30px auto; /* Centre l'image et ajoute une marge en bas */
     }
     .panel-2d-body p {
-        margin-top: 0 !important; /* Remonte le premier paragraphe du texte 
+        margin-top: 0 !important; /* Remonte le premier paragraphe du texte
         margin-bottom: 0 !important;*/
     }
-
-
 
     /* --- REFERENCES FIX --- */
     .ref-grid-container {
         /* 1. CRUCIAL : On annule le padding complexe du PC */
         padding: 0 20px !important; /* Juste une petite marge équilibrée gauche/droite */
-        
+
         /* 2. On force le conteneur à prendre toute la largeur */
         width: 100% !important;
         max-width: 100% !important;
         margin: 0 !important; /* Supprime les marges externes */
-        
+
         /* 3. On centre le contenu (les cartes) */
         display: flex !important;
         flex-direction: column !important;
         align-items: center !important; /* Centre horizontalement les enfants */
-        
+
         box-sizing: border-box !important;
     }
 
@@ -394,27 +283,12 @@
         max-width: 100% !important;
         min-width: 0 !important;
         margin-bottom: 20px !important; /* Espace entre les cartes */
-        
+
         /* Si le texte à l'intérieur est trop large */
-        word-wrap: break-word; 
+        word-wrap: break-word;
         overflow-wrap: break-word;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 @media (max-width: 768px) {
     /* 1. On définit la boîte principale */
@@ -423,8 +297,6 @@
         width: 100% !important;
         position: relative !important; /* Sert de repère */
     }
-
-
 
     /* 3. On force l'image à remplir le cadre (Brutal Force) */
     .mission-file .file-visual img {
@@ -441,10 +313,10 @@
     .hud-card {
         min-width: 150px !important; /* Plus petit que sur PC */
         width: 150px !important;
-        height: 50px !important; /* Hauteur réduite 
+        height: 50px !important; /* Hauteur réduite
         margin-right: 5px !important;*/
     }
-    
+
     /* Ajustement du texte à l'intérieur des cartes */
     .hud-card-content .hud-label {
         font-size: 0.8rem !important; /* Texte plus petit */
@@ -453,9 +325,8 @@
     /* Correction du bouton "See All Projects" aligné à droite */
     .projects-controls {
         position: relative !important;
-        width: 100% !important;
-        padding-right: 0x !important; 
-        
+        padding-right: 0x !important;
+
         right: auto !important;
         bottom: auto !important;
         background: transparent !important;
@@ -478,7 +349,7 @@
         border-radius: 50% !important;
         overflow: hidden !important; /* Masque tout ce qui sort du rond */
         margin: 0 auto 20px auto !important; /* Centre le tout */
-        
+
         /* Flexbox pour centrer l'image dedans */
         display: flex !important;
         align-items: center !important;
@@ -496,9 +367,6 @@
     }
 }
 
-
-
-
 /* Fichier : responsive.css */
 
 @media (max-width: 768px) {
@@ -506,17 +374,15 @@
     /* --- 1. RÉDUIRE L'ESPACEMENT AU-DESSUS --- */
     .projects-layout-wrapper {
         /* Réduit la marge du haut (C'était 3rem sur PC) */
-        margin-top: 0px !important; 
-        
+        margin-top: 0px !important;
+
         /* Change la direction : tout s'empile verticalement */
-        flex-direction: column !important; 
-        
+        flex-direction: column !important;
+
         /* Enlève le padding gauche du PC */
-        padding-left: 0 !important; 
+        padding-left: 0 !important;
         width: 100% !important;
     }
-
-
 
     /* Centre le contenu de la carte */
     .hud-card-content {
@@ -529,9 +395,9 @@
     /* --- 4. RÉDUIRE L'ESPACEMENT SOUS LA TACTICAL MAP --- */
     .tactical-screen-wrapper {
         /* Réduit la marge du bas (C'était 5rem sur PC) */
-        margin-bottom: 0px !important; 
-        
-        /* Ajustement de la hauteur de la map sur mobile (optionnel mais conseillé) 
+        margin-bottom: 0px !important;
+
+        /* Ajustement de la hauteur de la map sur mobile (optionnel mais conseillé)
         height: 500px !important; */
         width: 100% !important; /* Pleine largeur sur mobile */
         aspect-ratio: 4 / 3 !important;
@@ -547,9 +413,6 @@
         order: 2; /* S'assure qu'il est après la liste */
     }
 }
-
-
-
 
 /* =================================== */
 /* CORRECTIF MOBILE : TACTICAL SCREEN  */
@@ -595,21 +458,6 @@
     }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 @media (max-width: 768px) {
 
     /* 1. Ajustement du conteneur de texte */
@@ -623,10 +471,10 @@
     .mission-file .file-title {
         font-size: 1.4rem !important; /* On réduit la taille (1.8rem -> 1.4rem) */
         line-height: 1.3 !important;
-        
+
         /* Force le texte à passer à la ligne si le mot est trop long */
-        white-space: normal !important; 
-        word-wrap: break-word !important; 
+        white-space: normal !important;
+        word-wrap: break-word !important;
         overflow-wrap: break-word !important;
     }
 
@@ -634,25 +482,12 @@
     .mission-file .file-desc {
         font-size: 0.9rem !important;
         max-width: 100% !important; /* On utilise toute la largeur disponible */
-        
+
         /* Force aussi le retour à la ligne */
         white-space: normal !important;
         word-wrap: break-word !important;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* Fichier : responsive.css */
 
@@ -662,7 +497,7 @@
     .neural-grid {
         display: grid !important;
         /* Force 2 colonnes de largeur égale */
-        grid-template-columns: 1fr 1fr !important; 
+        grid-template-columns: 1fr 1fr !important;
         gap: 10px !important; /* Espacement réduit entre les cartes */
         width: 100% !important;
     }
@@ -672,13 +507,13 @@
         width: auto !important; /* Laisse la grille gérer la largeur */
         margin: 0 !important;
         /* On réduit le padding interne pour gagner de la place */
-        padding: 15px 10px !important; 
+        padding: 15px 10px !important;
         min-height: 140px !important; /* Hauteur minimale pour l'uniformité */
     }
 
     /* 3. On réduit la taille du titre pour éviter qu'il ne casse */
     .neural-node .node-title {
-        font-size: 0.85rem !important; 
+        font-size: 0.85rem !important;
         white-space: normal !important; /* Permet le retour à la ligne si besoin */
     }
 
@@ -694,26 +529,19 @@
     }
 }
 
-
-
-
-
-
-
-
 /* Fichier : responsive.css */
 
 @media (max-width: 768px) {
 
     /* 1. Configuration de la grille en 3 colonnes */
 .skills-grid-container {
-        padding: 0 5px !important; 
-        
+        padding: 0 5px !important;
+
         /* 2. Centrage et Largeur */
         margin: 0 auto !important; /* Centre le bloc */
         width: 100% !important;    /* Prend toute la largeur */
         box-sizing: border-box !important; /* Inclut le padding dans le calcul de largeur */
-        
+
         /* 3. La Grille 3 colonnes */
         display: grid !important;
         grid-template-columns: repeat(3, 1fr) !important; /* 3 colonnes égales */
@@ -748,11 +576,9 @@
     /* 5. IMPORTANT : On cache la description sur mobile */
     /* Avec 3 colonnes, il n'y a pas la place pour le texte descriptif */
     .skill-desc-text {
-        display: none !important; 
+        display: none !important;
     }
 }
-
-
 
 /* Fichier : responsive.css */
 
@@ -763,7 +589,7 @@
         display: grid !important;
         grid-template-columns: repeat(2, 1fr) !important; /* 2 colonnes égales */
         gap: 15px !important; /* Espace raisonnable */
-        
+
         /* 2. Correction du centrage (Annulation du padding PC) */
         padding: 0 15px !important; /* Petite marge symétrique gauche/droite */
         width: 100% !important;
@@ -777,7 +603,7 @@
         margin: 0 !important;
         padding: 10px 3px !important; /* Réduit le padding interne */
         min-height: 200px !important; /* Hauteur harmonisée */
-        
+
         /* S'assure que le flex interne est centré */
         display: flex !important;
         flex-direction: column !important;
@@ -802,13 +628,6 @@
         line-height: 1.4 !important;
     }
 }
-
-
-
-
-
-
-
 
 /* Fichier : responsive.css */
 
@@ -844,19 +663,12 @@
         margin-right: 10px !important; /* Rapproche le numéro du texte */
         padding-right: 8px !important;
     }
-    
+
     /* 6. Ajustement de la flèche */
     .node-arrow {
         font-size: 1rem !important;
     }
 }
-
-
-
-
-
-
-
 
 @media (max-width: 768px) {
 
@@ -870,20 +682,17 @@
     .mission-files-container {
         margin-top: 20px !important;    /* Espace après le titre "INTERNSHIP" */
         margin-bottom: 30px !important; /* Espace avant le titre "CERTIFICATIONS" */
-        
+
         gap: 30px !important; /* Réduit aussi l'espace entre les dossiers eux-mêmes */
     }
 }
-
-
 
 @media (max-width: 768px) {
     .cinematic-footer {
         height: 300px !important; /* Moins haut sur mobile */
     }
 
-    .footer-bg-text {
-        font-size: 10vw !important; /* Un peu plus gros proportionnellement */
+    .footer-bg-text { /* Un peu plus gros proportionnellement */
         letter-spacing: 0.2em !important; /* On réduit l'espacement */
         margin-right: -0.2em !important;
         opacity: 0.2 !important; /* Encore plus discret */
@@ -892,27 +701,26 @@
     .footer-bottom-content {
         padding: 0 20px;
     }
-    
+
     .copyright {
         font-size: 0.8rem !important;
     }
-    
+
     .tagline {
         font-size: 0.7rem !important;
     }
 }
-
 
 @media (max-width: 768px) {
 
     .footer-bg-text {
         /* SUR PC : top est à 45% */
         /* SUR MOBILE : On le passe à 30% ou 35% pour le remonter */
-        top: 30% !important; 
-        
+        top: 30% !important;
+
         /* On ajuste la taille pour qu'il tienne bien en largeur */
         font-size: 13vw !important;
-        
+
         /* On s'assure qu'il reste centré horizontalement */
         transform: translate(-50%, -50%) !important;
     }
@@ -920,10 +728,9 @@
     /* Optionnel : Si tu veux aussi donner plus d'air au contenu du bas */
     .footer-bottom-content {
         /* Ajoute une marge de sécurité en bas si le texte est trop collé au bord */
-        padding-bottom: 20px !important; 
+        padding-bottom: 20px !important;
     }
 }
-
 
 @media (max-width: 768px) {
     .btn-tube, .btn-sober {

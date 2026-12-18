@@ -1,4 +1,5 @@
 
+
 /* =====================================================================
    i18n.js  -  Bascule de langue FR / EN
    - Anglais par défaut (première visite).
@@ -544,10 +545,10 @@
     };
 
     /* ------------------------------------------------------------------
-       LANGUE PAR DÉFAUT = ANGLAIS
+       LANGUE PAR DÉFAUT = FRANÇAIS
        ------------------------------------------------------------------ */
     let stored = localStorage.getItem('lang');
-    let currentLang = (stored === 'fr' || stored === 'en') ? stored : 'en';
+    let currentLang = (stored === 'fr' || stored === 'en') ? stored : 'fr';
 
     function syncLoaderMessages(lang) {
         if (!window.__loaderMessages || !translations[lang] || !translations[lang]['loader.messages']) return;
@@ -560,6 +561,7 @@
         if (!translations[lang]) return;
         currentLang = lang;
         localStorage.setItem('lang', lang);
+        syncLoaderMessages(lang);   // phrases de l'intro (loader.js) dans la bonne langue
         document.documentElement.lang = lang;
 
         const dict = translations[lang];
@@ -627,6 +629,7 @@
 
     window.setLanguage = applyLanguage;
     window.getLanguage = () => currentLang;
+    window.syncLoaderMessages = syncLoaderMessages;   // appelé par loader.js quand ses phrases sont créées
 
     syncLoaderMessages(currentLang);
 
@@ -637,5 +640,7 @@
         applyLanguage(currentLang);
     });
 })();
+
+
 
 

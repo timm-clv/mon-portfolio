@@ -1,4 +1,3 @@
-
 // scene3D2.js - Version décryptée depuis scene3D2_encrypte.js
 
 import * as THREE from 'three';
@@ -748,5 +747,3 @@ window.addEventListener('resize', () => {
     onScroll();
   }, 150);
 });
-
-
