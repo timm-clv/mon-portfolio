@@ -1,3 +1,4 @@
+
 /* =====================================================================
    base.css  -  Styles communs aux 3 pages (index, skills, all-projects)
    Contient : style.css + panels.css + grid-style.css (fusionnés, même ordre).
@@ -1310,7 +1311,8 @@ html {
 }
 
 .panel-2d.about-me-panel .panel-2d-body strong {
-    color: #ffffff;
+    color: #e0e0e0;
+    font-weight: 700;
 }
 
 /* Amélioration lisibilité pour le panneau "About Me" */
@@ -1339,16 +1341,6 @@ html {
 }
 
 /* REQ 3: Style pour le texte rouge simple (pas néon) */
-/* .text-red {
-    color: var(--neon-red);
-    font-weight: 600;
-} */
-
-.text-red {
-    color: #e0e0e0; /* Couleur blanche */
-    font-weight: 700; /* 700 est le "bold" standard */
-    /* text-shadow: none; */ /* Assurez-vous qu'il n'y a pas d'ombre */
-}
 
 /* =================================== */
 /* STYLE CYBERPUNK / HUD AVANCÉ        */

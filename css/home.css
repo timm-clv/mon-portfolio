@@ -1,3 +1,4 @@
+
 /* =====================================================================
    home.css  -  Styles propres à index.html
    Contient : upgrades.css + <style> inline de index.html + event.css.
@@ -407,6 +408,24 @@
         padding-right: 4px;
     }
     .hud-card-mini .mini-label { font-size: 0.65rem; }
+
+    /* Annexes : deux panneaux côte à côte */
+    .projects-side-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .projects-side-grid .hud-card-mini { min-width: 0; }   /* annule le min-width: 180px */
+
+    /* Plus : 1,5 panneau visible, défilement horizontal */
+    .projects-more-marquee {
+        flex: 0 0 auto;
+        min-height: 0;
+        max-height: none !important;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 0 0 6px;
+        scrollbar-gutter: auto;
+    }
+    .projects-more-marquee::-webkit-scrollbar { height: 4px; }
+    .projects-more-marquee .mq-track { flex-direction: row; }
+    .projects-more-marquee .hud-card-mini { flex: 0 0 calc((100% - 0.7rem) / 1.5); }
 }
 
 /* ---------------------------------------------------------------------
@@ -554,13 +573,13 @@
 }
 
 .edu-club-data .edu-title {
-    font-size: 0.92rem;
+    font-size: 1rem;
     margin: 0 0 0.15rem;
     color: #111;
 }
 
 .edu-club-data .edu-place {
-    font-size: 0.62rem;
+    font-size: 0.72rem;
     letter-spacing: 1px;
     margin-bottom: 0.4rem;
     color: #333;
@@ -568,7 +587,7 @@
 
 .edu-club-text {
     margin: 0;
-    font-size: 0.75rem;                  /* ← beaucoup plus petit que mission-file */
+    font-size: 0.84rem;
     line-height: 1.45;
     color: #1a1a1a;
 }
@@ -577,8 +596,6 @@
 @media (max-width: 768px) {
     .edu-club-visual { flex: 0 0 95px; min-height: 95px; }
     .edu-club-data { padding: 0.6rem 0.8rem; }
-    .edu-club-data .edu-title { font-size: 0.85rem; }
-    .edu-club-text { font-size: 0.7rem; }
 }
 
 /* ---------------------------------------------------------------------

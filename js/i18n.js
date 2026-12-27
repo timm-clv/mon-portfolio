@@ -1,5 +1,6 @@
 
 
+
 /* =====================================================================
    i18n.js  -  Bascule de langue FR / EN
    - Anglais par défaut (première visite).
@@ -21,8 +22,8 @@
             'loader.greeting': 'Hi, it\'s Timm.',
             'loader.wait':     'Please wait for the animation.',
             'loader.next':     'Next',
-            'btn.resume':      'My Resume',
-            'btn.contact':     'My contact',
+            'btn.resume':      'Resume',
+            'btn.contact':     'Contact',
             'loader.messages': [
             'I am an engineering student.',
             'I study mechatronics  and robotics',
@@ -74,9 +75,9 @@
             'title.contact':    'CONTACT ME',
 
             /* ---------- About ---------- */
-            'about.p1': 'I\'m <span class="text-red">Timm Claverie</span>, a fifth-year engineering student at SeaTech, part of the French INP (Institut National Polytechnique) network. I am studying for a dual degree in embedded systems. I specialise in <span class="text-red">Mechatronic, Robotics</span> and autonomous <span class="text-red">embedded systems</span>.',
-            'about.p2': 'I work on projects that combine <span class="text-red">robot locomotion, sensor integration, subsea, artificial intelligence, embedded systems, debugging and simulation</span>.',
-            'about.p3': '<span class="text-red">Hard-working, dedicated and adaptable</span>, I seek to deepen my knowledge, contribute to innovative projects and make a <span class="text-red">long-term commitment</span>.',
+            'about.p1': 'I\'m <strong>Timm Claverie</strong>, a fifth-year engineering student at SeaTech, part of the French INP (Institut National Polytechnique) network, and also pursuing a dual degree. I specialise in <strong>mechatronics, robotics</strong> and autonomous <strong>embedded systems</strong>.',
+            'about.p2': 'Work on projects that combine <strong>robot locomotion, sensor integration, subsea, artificial intelligence, embedded systems, debugging and simulation</strong>.',
+            'about.p3': '<strong>Passionate, principled and adaptable</strong>, I seek to deepen my knowledge, contribute to <strong>futuristic</strong> innovative projects, as well as make a <strong>long-term commitment</strong>.',
 
             /* ---------- Projects : labels + titres + descriptions ---------- */
             'projects.seeAll': 'See all my projects',
@@ -141,7 +142,7 @@
             'ref.2.role': 'Project partner',
 
             /* ---------- Contact ---------- */
-            'contact.desc': 'Currently looking for a <strong>6-month internship</strong> starting in 2027,<br>Open to opportunities in Control-Command, Systems engineering, AI for Robotics and, if possible, a CIFRE thesis in a company.',
+            'contact.desc': 'Looking for <strong>a CIFRE PhD starting in September</strong> 2027.<br>Preferred areas: robotics-AI, technological sovereignty, project management and consulting in the age of AI, with a robotics R&D, geopolitical and relationship-building dimension.',
             'contact.location': 'FRANCE, Toulon',
 
             /* ---------- Skills page ---------- */
@@ -257,7 +258,7 @@
             'ap.report': 'REPORT',
             'ap.notebook': 'Notebook',
             'ap.back': 'Back to portfolio',
-            'ap.copyright': '\u00a9 2026 Timm CLAVERIE-',
+            'ap.copyright': '\u00a9 2027. All rights reserved.',
 
             'ap.p1.title': 'Maritime Surveillance CS GROUP',
             'ap.p1.desc':  'Development of an AI-processed image bank aimed at optimising surveillance. My role: creating the database and the human-machine interface.',
@@ -289,8 +290,8 @@
             'loader.greeting': 'Salut, c\'est <span class="highlight-name">Timm.</span>',
             'loader.wait':     'Merci de patienter pendant l\'animation.',
             'loader.next':     'Suivant',
-            'btn.resume':      'Mon CV',
-            'btn.contact':     'Mon contact',
+            'btn.resume':      'CV',
+            'btn.contact':     'Contact',
             'loader.messages': [
             'Je suis étudiant en ingénierie.',
             'J\'étudie la mécatronique <br> et la robotique',
@@ -338,9 +339,9 @@
             'title.references': 'RÉFÉRENCES',
             'title.contact':    'CONTACT',
 
-            'about.p1': 'Je suis <span class="text-red">Timm Claverie</span>, étudiant en cinquième année d\'ingénierie à SeaTech, membre du réseau INP (Institut National Polytechnique). Je poursuis un double diplôme en systèmes embarqués. Je me spécialise en <span class="text-red">mécatronique, robotique</span> et <span class="text-red">systèmes embarqués</span> autonomes.',
-            'about.p2': 'Je travaille sur des projets qui combinent <span class="text-red">locomotion de robots, intégration de capteurs, électronique, subsea, intelligence artificielle et système embarquée</span>.',
-            'about.p3': '<span class="text-red">Travailleur, investi et adaptable</span>, je cherche à approfondir mes connaissances, à contribuer à des projets innovants et à m\'engager sur le <span class="text-red">long terme</span>.',
+            'about.p1': 'Je suis <strong>Timm Claverie</strong>, étudiant en cinquième année d\'ingénierie à SeaTech, membre du réseau INP (Institut National Polytechnique) et également en double diplôme. Ma spécialisation se porte sur la <strong>mécatronique, la robotique</strong> et les <strong>systèmes embarqués</strong> autonomes.',
+            'about.p2': 'Travaux sur des projets qui combinent <strong>locomotion de robots, intégration de capteurs, électronique, subsea, intelligence artificielle et systèmes embarqués</strong>.',
+            'about.p3': '<strong>Passionné, intègre et adaptable</strong>, je cherche à approfondir mes connaissances, à contribuer à des projets <strong>futuristes</strong> innovants, ainsi qu\'à m\'engager sur le <strong>long terme</strong>.',
 
             'projects.hint':   'Glissez ou utilisez les flèches pour parcourir les projets, puis cliquez sur un panneau pour l\'ouvrir.',
             'projects.seeAll': 'Voir tous mes projets',
@@ -401,7 +402,7 @@
             'ref.2.text': 'J\'ai travaillé sur de nombreux projets et travaux pratiques avec Timm à SeaTech. C\'est un partenaire très travailleur et fiable sur lequel on peut toujours compter. Son professionnalisme et ses compétences en mécatronique sont de vrais atouts pour n\'importe quelle équipe. Je le recommanderais sans hésiter.',
             'ref.2.role': 'Partenaire de projet',
 
-            'contact.desc': 'Actuellement à la recherche d\'un <strong>stage de 6 mois</strong> à partir de 2027,<br>Ouvert aux opportunités en commande-contrôle, ingénierie système, IA pour la robotique et, si possible, une thèse CIFRE en entreprise.',
+            'contact.desc': 'À la recherche d’<strong>une thèse CIFRE à partir de septembre</strong> 2027.<br>Axes privilégiés : robotique-IA, souveraineté technologique, pilotage de projets et consulting à l’ère de l’IA, avec une dimension R&D robotique, géopolitique et relationnelle.',
             'contact.location': 'FRANCE, Toulon',
 
             'sk.title':        'Compétences & Outils',
@@ -515,7 +516,7 @@
             'ap.report': 'RAPPORT',
             'ap.notebook': 'Notebook',
             'ap.back': 'Retour au portfolio',
-            'ap.copyright': '\u00a9 2026 Timm CLAVERIE-',
+            'ap.copyright': '\u00a9 2027. All rights reserved.',
 
             'ap.p1.title': 'Surveillance Maritime CS GROUP',
             'ap.p1.desc':  'Développement d\'une banque d\'images traitées par IA pour optimiser la surveillance. Mon rôle : création de la base de données et de l\'interface homme-machine.',
